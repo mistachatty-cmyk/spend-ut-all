@@ -34,7 +34,8 @@ export function SponsoredAdBanner({
     } catch {}
   }, [adsEnabled, adsenseClient]);
 
-  if (!adsEnabled) return null;
+  // Players see an ad slot only when a real publisher ID is set, never setup notes.
+  if (!adsEnabled || !adsenseClient) return null;
 
   return (
     <aside
