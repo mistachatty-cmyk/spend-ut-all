@@ -138,6 +138,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             crossOrigin="anonymous"
           />
         ) : null}
+        <script src="https://gsix.online/lok-mail.js" data-auto="" defer />
       </head>
       <body suppressHydrationWarning>
         <CardDistrictLink />

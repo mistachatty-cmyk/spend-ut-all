@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, createElement } from 'react';
 import { useLokAccount } from '@/app/hooks/useLokAccount';
 import { joinWaitlist, signInWithEmail, signInWithGoogle, signOut, signUpWithEmail, submitFeedback, type FeedbackCategory } from '@/integrations/lok/founder';
 
@@ -50,6 +50,7 @@ export function AccountPanel() {
   if (session && user) {
     return <div className="lok-account signed-in">
       <p><b>Signed in</b> as {user.email}</p>
+      {createElement('lok-seen')}
       <button type="button" onClick={() => void signOut()}>Sign out</button>
     </div>;
   }
