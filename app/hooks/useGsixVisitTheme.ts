@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { parseVisitTheme, VISIT_THEME_STORAGE_KEY, type VisitTheme } from "@/game/systems/gsixVisitTheme";
+import { FREE_PALETTES } from "@/game/systems/freeLinkPalettes";
 
 let current: VisitTheme | null | undefined;
 const listeners = new Set<() => void>();
@@ -18,7 +19,7 @@ function read(): VisitTheme | null {
       current = fromUrl;
     } else {
       const stored = JSON.parse(sessionStorage.getItem(VISIT_THEME_STORAGE_KEY) ?? "null") as VisitTheme | null;
-      current = stored?.id && stored.colors ? stored : null;
+      current = stored?.id && stored.colors && FREE_PALETTES.has(Object.values(stored.colors).join("-").replace(/#/g, "")) ? stored : null;
     }
   } catch {
     // Blocked storage: keep the player's own look.
