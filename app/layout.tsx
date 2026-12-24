@@ -139,6 +139,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           />
         ) : null}
         <script src="https://gsix.online/lok-mail.js" data-auto="" defer />
+        {/* Lok Services then GSIX intros, with the player's own choice */}
+        <script src="https://lokdemos.gsix.online/packages/lok-launch/boot.js" data-app="spend" data-notice="off" defer />
       </head>
       <body suppressHydrationWarning>
         <CardDistrictLink />
