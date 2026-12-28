@@ -1,15 +1,15 @@
 'use client';
 
+import { useHudPreferences } from '@/app/hooks/useHudPreferences';
 import { useEffect, useState } from 'react';
-import { loadHudPreferences, saveHudPreferences, subscribeHudPreferences, type HudPreferences } from '@/game/systems/hud-preferences';
+import { saveHudPreferences, type HudPreferences } from '@/game/systems/hud-preferences';
 import { loadMicroMotionPreferences, saveMicroMotionPreferences, subscribeMicroMotionPreferences } from '@/game/systems/micro-animations';
 import type { MicroMotionPreferences } from '@/game/micro-animation-types';
 
 export function AdvancedInterfaceControl() {
-  const [prefs, setPrefs] = useState<HudPreferences>(() => loadHudPreferences());
+  const prefs = useHudPreferences();
   const [motionPrefs, setMotionPrefs] = useState<MicroMotionPreferences>(() => loadMicroMotionPreferences());
 
-  useEffect(() => subscribeHudPreferences(setPrefs), []);
   useEffect(() => subscribeMicroMotionPreferences(setMotionPrefs), []);
   useEffect(() => {
     document.documentElement.dataset.interfaceMode = prefs.interfaceMode;
@@ -24,8 +24,7 @@ export function AdvancedInterfaceControl() {
   const production = prefs.looperArtStyle === 'production';
   const looperAnimated = motionPrefs.enabled && motionPrefs.amplificationLevel >= 2;
   const patch = (nextPatch: Partial<HudPreferences>) => {
-    const next = saveHudPreferences({ ...prefs, ...nextPatch });
-    setPrefs(next);
+    saveHudPreferences({ ...prefs, ...nextPatch });
   };
   const enableLooperMotion = () => {
     const next = saveMicroMotionPreferences({ ...motionPrefs, enabled: true, amplificationLevel: Math.max(2, motionPrefs.amplificationLevel) as MicroMotionPreferences['amplificationLevel'] });

@@ -5,7 +5,7 @@
  * it shows on every page regardless of run state -- the Spend It All
  * counterpart to 616 Survivor's Hub footer + `UpdatePopup`. Two ways in:
  *
- * 1. Automatic: the first time this browser loads the app after
+ * 1. Automatic (returning players only): the first time this browser loads the app after
  *    `CURRENT_VERSION` (see `data/changelog.ts`) moves past the
  *    locally-remembered `lastSeenChangelogVersion`, the popup opens on its
  *    own showing just the unseen entries. Dismissing it marks the current
@@ -23,11 +23,11 @@ import { CHANGELOG, CURRENT_VERSION, changelogEntriesSince, updateNumber, type C
 
 const SEEN_KEY = 'spend-it-all-changelog-seen-v1';
 
-function readLastSeen(): string {
+function readLastSeen(): string | null {
   try {
-    return localStorage.getItem(SEEN_KEY) ?? '0.0.0';
+    return localStorage.getItem(SEEN_KEY);
   } catch {
-    return '0.0.0';
+    return null;
   }
 }
 
@@ -47,6 +47,12 @@ export function UpdateCenter() {
 
   useEffect(() => {
     const seen = readLastSeen();
+    if (seen === null) {
+      // First visit: nothing is new to a new player, so go straight to the game.
+      markSeen();
+      setLastSeen(CURRENT_VERSION);
+      return;
+    }
     setLastSeen(seen);
     const unseen = changelogEntriesSince(seen);
     if (unseen.length > 0) {
@@ -77,7 +83,7 @@ export function UpdateCenter() {
         data-testid="button-open-updates"
         aria-label={`Version ${CURRENT_VERSION}, see what's new`}
       >
-        📣 v{CURRENT_VERSION} · {CHANGELOG.length} updates — see what&apos;s new
+        v{CURRENT_VERSION} · {CHANGELOG.length} updates — see what&apos;s new
       </button>
 
       {open && lastSeen !== null && (

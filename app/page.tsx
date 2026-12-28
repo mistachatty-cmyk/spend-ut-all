@@ -54,6 +54,7 @@ import {
   type PurchaseVisualItem,
 } from "@/data/purchase-visuals";
 import {
+  DEFAULT_HUD_PREFS,
   loadHudPreferences,
   saveHudPreferences,
   subscribeHudPreferences,
@@ -218,14 +219,15 @@ export default function Home() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [nowTime, setNowTime] = useState(() => Date.now());
   const [audioSettings, setAudioSettings] = useState<AudioSettings>(() => getAudioSettings());
-  const [hudPrefs, setHudPrefs] = useState<HudPreferences>(() => loadHudPreferences());
+  const [hudPrefs, setHudPrefs] = useState<HudPreferences>(DEFAULT_HUD_PREFS);
   const [selectedVisual, setSelectedVisual] = useState<PurchaseVisualItem | null>(null);
   const [libraryModalOpen, setLibraryModalOpen] = useState(false);
   const [selectedReligionId, setSelectedReligionId] = useState<ReligionId | null>("christianity");
   const [customPrayerTimes, setCustomPrayerTimes] = useState<Record<string, string>>({});
   const notifiedPrayersRef = useRef<Set<string>>(new Set());
 
-  useEffect(() => subscribeHudPreferences(setHudPrefs), []);
+  // Saved preferences arrive after the first render, so the server and browser draw the same first page.
+  useEffect(() => { setHudPrefs(loadHudPreferences()); return subscribeHudPreferences(setHudPrefs); }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowTime(Date.now()), 1000);
@@ -510,7 +512,7 @@ export default function Home() {
                   setScenarioFilter("rich");
                 }}
               >
-                💰 Spend Fortunes of The Rich ({PRIME_TITANS.length + OTHER_RICH_PEOPLE.length})
+                Spend Fortunes of The Rich ({PRIME_TITANS.length + OTHER_RICH_PEOPLE.length})
               </button>
               <button
                 type="button"
@@ -520,7 +522,7 @@ export default function Home() {
                   setScenarioFilter("prime");
                 }}
               >
-                ⚡ Prime Titans Peak (3)
+                Prime Titans Peak (3)
               </button>
               <button
                 type="button"
@@ -530,7 +532,7 @@ export default function Home() {
                   setScenarioFilter("build");
                 }}
               >
-                📈 Build Empire From $0 (5)
+                Build Empire From $0 (5)
               </button>
               <button
                 type="button"
@@ -540,7 +542,7 @@ export default function Home() {
                   setScenarioFilter("all");
                 }}
               >
-                🌐 All Scenarios ({scenarios.length})
+                All Scenarios ({scenarios.length})
               </button>
             </div>
 

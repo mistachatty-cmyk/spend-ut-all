@@ -45,11 +45,11 @@ export const RichPeopleSelector: React.FC<RichPeopleSelectorProps> = ({
 
   return (
     <div className="rich-people-system" style={{ width: '100%' }}>
-      {/* ⚡ THE THREE PRIME TITANS SECTION */}
+      {/* THE THREE PRIME TITANS SECTION */}
       <div className="prime-titans-section">
         <div className="prime-titans-header">
           <h3>
-            <span>⚡</span> The Three Prime Titans Peak
+            The Three Prime Titans Peak
           </h3>
           <span style={{ fontSize: '11.5px', color: '#64748b', fontWeight: 600 }}>
             Historic All-Time Monopoly Peaks ($300B – $1 Trillion)
@@ -109,7 +109,7 @@ export const RichPeopleSelector: React.FC<RichPeopleSelectorProps> = ({
                   <p className="prime-titan-desc">{titan.description}</p>
 
                   <div className="prime-titan-asset-pill">
-                    <span>✨</span>
+                    
                     <span>{titan.signatureAsset}</span>
                   </div>
                 </div>
@@ -119,11 +119,11 @@ export const RichPeopleSelector: React.FC<RichPeopleSelectorProps> = ({
         </div>
       </div>
 
-      {/* 👑 SUB-MENU FOR OTHER RICH PEOPLE */}
+      {/* SUB-MENU FOR OTHER RICH PEOPLE */}
       <div className="other-rich-section">
         <div className="other-rich-header">
           <h3>
-            <span>👑</span> Other Rich People & Historic Fortunes
+            Other Rich People & Historic Fortunes
           </h3>
 
           <div className="other-rich-subtabs">
@@ -145,7 +145,7 @@ export const RichPeopleSelector: React.FC<RichPeopleSelectorProps> = ({
                 setSubTab('modern');
               }}
             >
-              💎 Modern Tycoons (8)
+              Modern Tycoons (8)
             </button>
             <button
               type="button"
@@ -155,7 +155,7 @@ export const RichPeopleSelector: React.FC<RichPeopleSelectorProps> = ({
                 setSubTab('historic');
               }}
             >
-              🏛️ Historic Legends (2)
+              Historic Legends (2)
             </button>
             <button
               type="button"
@@ -165,7 +165,7 @@ export const RichPeopleSelector: React.FC<RichPeopleSelectorProps> = ({
                 setSubTab('scale');
               }}
             >
-              🌌 Wealth Sandboxes (2)
+              Wealth Sandboxes (2)
             </button>
           </div>
         </div>
@@ -231,7 +231,7 @@ export const RichPeopleSelector: React.FC<RichPeopleSelectorProps> = ({
                   <div className="other-rich-desc">{person.description}</div>
 
                   <div className="other-rich-asset-tag">
-                    🏷️ {person.signatureAsset}
+                    {person.signatureAsset}
                   </div>
                 </div>
               </button>
