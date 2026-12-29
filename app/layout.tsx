@@ -78,7 +78,11 @@ export const metadata: Metadata = {
     title: 'Spend It All – Spend Billionaire Money & Wealth Simulator',
     description: 'Spend billionaire fortunes or climb from $0 in this incremental economy and life simulation game featuring customizable avatars, sim needs & routines, interior furnishings, relationships, and vehicles.',
   },
+  manifest: '/manifest.webmanifest',
+  icons: { icon: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/icons/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'Spend It All', statusBarStyle: 'black-translucent' },
   other: {
+    'apple-mobile-web-app-capable': 'yes',
     'application-name': 'Spend It All',
   },
 };
@@ -127,6 +131,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               'if (window.parent !== window) { var s = document.createElement("script"); s.src = "https://gsix.online/lok-audio-bridge.js"; document.head.appendChild(s); }',
           }}
         />
+        {/* Lok Immersion: our status bar, keyboard and edge colors. */}
+        <script src="https://gsix.online/lok-immersion.js" data-app="spend-it-all" data-surface="page" data-calm="pull,tap,zoom" defer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

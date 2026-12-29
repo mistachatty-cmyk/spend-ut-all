@@ -9,8 +9,8 @@
    * keeps this clear of it at any viewport width.
    */
   position: fixed;
-  right: max(10px, env(safe-area-inset-right));
-  bottom: calc(64px + max(10px, env(safe-area-inset-bottom)));
+  right: max(10px, var(--lok-right,env(safe-area-inset-right,0px)));
+  bottom: calc(64px + max(10px, var(--lok-bottom,env(safe-area-inset-bottom,0px))));
   z-index: 40;
   border: 1px solid #d9dde3;
   background: rgba(255, 255, 255, 0.92);

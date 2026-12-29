@@ -154,7 +154,7 @@
  */
 .view-tabs {
   position: sticky;
-  top: 0;
+  top: var(--lok-top,env(safe-area-inset-top,0px));
   z-index: 30;
   margin: 8px var(--shell-gutter) 0;
   padding: 6px;
@@ -358,7 +358,7 @@
 @media (max-width: 700px) {
   .app {
     --shell-gutter: 10px;
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: calc(64px + var(--lok-bottom,env(safe-area-inset-bottom,0px)));
   }
   .topbar {
     padding: 10px var(--shell-gutter) 8px;
@@ -474,7 +474,7 @@
    */
   .view-tabs {
     position: sticky;
-    top: 0;
+    top: var(--lok-top,env(safe-area-inset-top,0px));
     z-index: 25;
     margin: 4px var(--shell-gutter) 0;
     padding: 6px 7px;

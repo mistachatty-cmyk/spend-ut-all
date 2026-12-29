@@ -277,7 +277,7 @@ html[data-potato-mode="true"] .income-pulse-tick-negative {
    ========================================================================== */
 .persistent-follow-hud {
   position: fixed;
-  top: 12px;
+  top:calc(12px + var(--lok-top,env(safe-area-inset-top,0px)));
   left: 50%;
   transform: translateX(-50%);
   z-index: 9990;
