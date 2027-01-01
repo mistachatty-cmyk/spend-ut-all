@@ -15,7 +15,7 @@ export function SponsoredAdBanner({
 }: SponsoredAdBannerProps) {
   const [adsEnabled, setAdsEnabled] = useState(true);
   const adRef = useRef<HTMLModElement | null>(null);
-  const adsenseClient = typeof window !== 'undefined' ? process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID : undefined;
+  const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 
   useEffect(() => {
     try {
@@ -72,7 +72,7 @@ export function SponsoredAdBanner({
           padding: '0 4px',
         }}
       >
-        <span>ADVERTISEMENT · GOOGLE ADSENSE READY</span>
+        <span>ADVERTISEMENT</span>
         <button
           onClick={() => {
             setAdsEnabled(false);
@@ -94,58 +94,19 @@ export function SponsoredAdBanner({
         </button>
       </div>
 
-      {adsenseClient ? (
-        <ins
-          ref={adRef}
-          className="adsbygoogle"
-          style={{
-            display: 'block',
-            minHeight: format === 'rectangle' ? '250px' : '90px',
-            width: '100%',
-          }}
-          data-ad-client={adsenseClient}
-          data-ad-slot={slotId}
-          data-ad-format={format === 'rectangle' ? 'rectangle' : 'auto'}
-          data-full-width-responsive="true"
-        />
-      ) : (
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: format === 'rectangle' ? 'column' : 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '12px 18px',
-            minHeight: format === 'rectangle' ? '220px' : '68px',
-            background: 'linear-gradient(135deg, rgba(241, 245, 249, 0.9) 0%, rgba(226, 232, 240, 0.6) 100%)',
-            borderRadius: '6px',
-            gap: '12px',
-          }}
-        >
-          <div style={{ textAlign: 'left', flex: 1 }}>
-            <div style={{ fontSize: '13px', fontWeight: 700, color: '#1e293b' }}>
-              💼 Ready for AdSense Monetization
-            </div>
-            <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>
-              High-RPM slot for browser game players. Add your AdSense Publisher ID in Settings or <code style={{ background: '#e2e8f0', padding: '1px 4px', borderRadius: '3px' }}>NEXT_PUBLIC_ADSENSE_CLIENT_ID</code>.
-            </div>
-          </div>
-          <div
-            style={{
-              fontSize: '11px',
-              fontWeight: 600,
-              background: '#3b82f6',
-              color: '#ffffff',
-              padding: '6px 14px',
-              borderRadius: '6px',
-              whiteSpace: 'nowrap',
-              pointerEvents: 'none',
-            }}
-          >
-            Google AdSlot #{slotId.slice(-4)}
-          </div>
-        </div>
-      )}
+      <ins
+        ref={adRef}
+        className="adsbygoogle"
+        style={{
+          display: 'block',
+          minHeight: format === 'rectangle' ? '250px' : '90px',
+          width: '100%',
+        }}
+        data-ad-client={adsenseClient}
+        data-ad-slot={slotId}
+        data-ad-format={format === 'rectangle' ? 'rectangle' : 'auto'}
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 }
