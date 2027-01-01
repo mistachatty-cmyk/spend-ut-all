@@ -191,6 +191,13 @@ export default function Home() {
   const visitTheme = useGsixVisitTheme();
   const [meta, setMeta] = useState<MetaState>(createMetaState());
   const [metaLoaded, setMetaLoaded] = useState(false);
+  // Resetting a run cannot be undone: the first tap arms the button, the second resets.
+  const [resetArmed, setResetArmed] = useState(false);
+  useEffect(() => {
+    if (!resetArmed) return;
+    const timer = window.setTimeout(() => setResetArmed(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [resetArmed]);
   const [customization, setCustomization] = useState<CustomizationInventory>(
     createCustomizationInventory(),
   );
@@ -1658,13 +1665,21 @@ export default function Home() {
         </button>
         <button
           className="danger"
+          data-agent-confirm
           onClick={() => {
+            if (!resetArmed) {
+              setResetArmed(true);
+              return;
+            }
+            setResetArmed(false);
             localStorage.removeItem(SAVE_KEY);
             setState(null);
             setOfflineAward(0);
           }}
         >
-          Reset Run
+          <span aria-live="polite">
+            {resetArmed ? "Tap again to lose this run" : "Reset Run"}
+          </span>
         </button>
       </footer>
 
